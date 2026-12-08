@@ -148,14 +148,14 @@ Check before delivering: render the preview PNG, convert it to grayscale, and co
 
 The font source decides whether a diagram makes any network request. It is a skin setting, so a saved profile carries it too.
 
-Font source: `web`
+Font source: `system`
 
 | Value | What ships | Network |
 |---|---|---|
-| `web` (default) | The Google Fonts `<link>` above; text renders in Instrument Serif, Geist, and Geist Mono | One stylesheet request to `fonts.googleapis.com`, plus the font files |
-| `system` | No font `<link>`; every family stack falls through to the platform's own serif, sans, and monospace faces | None |
+| `web` | The Google Fonts `<link>` above; text renders in Instrument Serif, Geist, and Geist Mono | One stylesheet request to `fonts.googleapis.com`, plus the font files |
+| `system` (default in this build) | No font `<link>`; every family stack falls through to the platform's own serif, sans, and monospace faces | None |
 
-Use `system` when the user asks for offline output, system fonts, or no Google Fonts, or when this line says `system`. In `system` mode:
+This build ships with `system`, so diagrams make no network requests: every template's font `<link>` is removed when writing a diagram. Use `web` only when the user explicitly asks for the Google Fonts faces, and say that opening or exporting the file then contacts Google. In `system` mode:
 
 - Omit the font `<link>` (and the export `@import`) entirely. Keep every `font-family` stack as written: each one already ends in a generic family (`serif`, `system-ui, sans-serif`, `ui-monospace, monospace`), so a viewer who has Geist installed still gets it and everyone else gets their system face.
 - Fallback faces have different metrics from Geist, so keep the 8px label padding intact rather than trimming boxes to the Geist measurement.

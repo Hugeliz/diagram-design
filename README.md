@@ -49,6 +49,8 @@ The agent picks the type, states its plan, and writes one `.html` file you can o
 
 ## Install
 
+> **New here? Start with [Getting started](docs/getting-started.md)**: a step-by-step guide to installing the fonts and the skill, making your first diagram with the `/diagram-design` wizard, and exporting it.
+
 Works with any host that reads Agent Skills, including Cursor, Claude Code, Codex, Qoder, GitHub Copilot, Gemini CLI, Cline, Windsurf and Amp:
 
 ```bash
@@ -429,7 +431,7 @@ Every diagram template gives the inline SVG an accessible name and description: 
 
 ### Offline fonts
 
-By default a diagram loads Instrument Serif, Geist and Geist Mono from Google Fonts, the only network request it makes. Ask for **system fonts** (or set the font source to `system` in your style guide) and the file makes no network requests at all: the stacks fall back to the platform's own serif, sans and monospace faces. See [Font source](skills/diagram-design/references/style-guide.md#font-source).
+This build uses **system fonts** by default, so a diagram makes no network requests at all: the stacks fall back to the platform's own serif, sans and monospace faces, or to Instrument Serif, Geist and Geist Mono if you install them locally. Ask for **Google Fonts** (or set the font source to `web` in your style guide) to load those faces from Google instead. See [Font source](skills/diagram-design/references/style-guide.md#font-source).
 
 ### Manual override
 
@@ -590,7 +592,7 @@ Or just ask in natural language:
 "Save my-diagram.html as PNG."
 ```
 
-- **SVG** extracts the `<svg>` node and injects Google Fonts so it renders standalone in browsers, Figma, and Illustrator. Animation bindings follow namespaced keyframes even when property names use CSS escapes. Pass `--system-fonts` to skip the font import for offline use.
+- **SVG** extracts the `<svg>` node so it renders standalone in browsers, Figma, and Illustrator. It adds a Google Fonts import only when the diagram itself loads Google Fonts; with the default system fonts it makes no network request. Animation bindings follow namespaced keyframes even when property names use CSS escapes. Pass `--system-fonts` to force that.
 - **PNG** rasterizes the diagram via Playwright at 2× by default. One-time setup: `pip install playwright && playwright install chromium`.
 
 Both formats are diagram-only: editorial cards and headers from `-full` variants aren't included. For a screenshot of the full editorial layout, use your browser's print-to-PDF or full-page screenshot. See [`skills/diagram-design/references/export.md`](skills/diagram-design/references/export.md) for the full procedure.
@@ -765,7 +767,6 @@ diagram-design/
 │       │   ├── export_png.py         # Playwright PNG renderer
 │       │   ├── export_pdf.py         # Playwright vector PDF exporter
 │       │   ├── mcp_server.py         # MCP server: check, render, export
-│       │   ├── report_issue.py       # drafts a scrubbed bug report or feature request
 │       │   ├── self_check.py         # packaged output self-check (runs installed)
 │       │   └── verify_geometry.py    # label, connector and port geometry (runs installed)
 │       └── assets/
@@ -790,6 +791,7 @@ diagram-design/
 │   ├── build-readme-thumbs.py        # regenerates docs/screenshots/thumbs/
 │   ├── verify-sbgn.py                # SBGN bipartite process + compartment gate
 │   └── fixtures/                     # draw.io, Mermaid, Excalidraw and PlantUML test inputs
+├── docs/getting-started.md           # step-by-step install, fonts, wizard, export
 ├── docs/cookbook.md                  # operator recipes for editable installs and common tasks
 ├── docs/adr/                         # short records of settled design decisions
 ├── docs/superpowers/                 # design specs and implementation plans (plans/, specs/)
