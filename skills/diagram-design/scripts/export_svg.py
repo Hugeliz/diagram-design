@@ -1585,7 +1585,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--system-fonts",
         action="store_true",
-        help="omit the Google Fonts @import so the SVG makes no network request",
+        help="omit the Google Fonts @import so the SVG makes no network request (automatic when the HTML has no Google Fonts link)",
     )
     args = parser.parse_args(argv)
 
@@ -1603,7 +1603,9 @@ def main(argv: list[str] | None = None) -> int:
 
     try:
         html = source.read_text(encoding="utf-8")
-        document = export_svg_document(html, source, system_fonts=args.system_fonts)
+        # A diagram that does not load Google Fonts must not gain them on export.
+        system_fonts = args.system_fonts or "fonts.googleapis.com" not in html
+        document = export_svg_document(html, source, system_fonts=system_fonts)
     except RecursionError:
         print("error: diagram CSS nesting exceeds the supported export depth", file=sys.stderr)
         return 2

@@ -376,7 +376,7 @@ The size preset sets the `viewBox` **and** the type ramp; `faithful` is the only
 
 Always produce a single self-contained `.html` file:
 
-- Embedded CSS (no external except Google Fonts)
+- Embedded CSS, no external requests: the font source defaults to `system`, so drop the template's Google Fonts `<link>` unless the user asked for web fonts ([style-guide.md § Font source](references/style-guide.md#font-source))
 - Inline SVG (no external images)
 - Static by default; minimal inline JavaScript only for explicit animation controls/state
 

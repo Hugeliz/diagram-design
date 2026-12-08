@@ -6,6 +6,10 @@ Versioning note: pull requests do not edit the plugin version. After each merge 
 
 ## [Unreleased]
 
+### Changed
+
+- System fonts are the default font source, so generated diagrams and their exports make no network requests. SVG export leaves out the Google Fonts `@import` when the diagram has no Google Fonts link. Ask for Google Fonts to get the web faces.
+
 ### Removed
 
 - `report_issue.py` and the skill's instructions to file GitHub issues. The skill no longer contacts GitHub; when it fails it reports the error in the agent's reply.

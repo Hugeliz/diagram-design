@@ -429,7 +429,7 @@ Every diagram template gives the inline SVG an accessible name and description: 
 
 ### Offline fonts
 
-By default a diagram loads Instrument Serif, Geist and Geist Mono from Google Fonts, the only network request it makes. Ask for **system fonts** (or set the font source to `system` in your style guide) and the file makes no network requests at all: the stacks fall back to the platform's own serif, sans and monospace faces. See [Font source](skills/diagram-design/references/style-guide.md#font-source).
+This build uses **system fonts** by default, so a diagram makes no network requests at all: the stacks fall back to the platform's own serif, sans and monospace faces, or to Instrument Serif, Geist and Geist Mono if you install them locally. Ask for **Google Fonts** (or set the font source to `web` in your style guide) to load those faces from Google instead. See [Font source](skills/diagram-design/references/style-guide.md#font-source).
 
 ### Manual override
 
