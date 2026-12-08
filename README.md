@@ -40,6 +40,7 @@ Ask your agent in plain words:
 - *"Make me an architecture diagram of my app: frontend, backend, database, Redis cache."*
 - *"I need a quadrant showing Q2 projects by impact vs effort."*
 - *"Give me a sequence of a bearer call with token refresh on 401."*
+- Or type `/diagram-design` on its own and a short wizard walks you through the type, the colors and the size.
 - *"Onboard diagram-design to https://yoursite.com"* (pulls your palette and fonts so every diagram after this one matches your site)
 
 The agent picks the type, states its plan, and writes one `.html` file you can open by double-clicking.
@@ -686,6 +687,7 @@ diagram-design/
 │       │   ├── animation.md          # optional motion + accessibility contract
 │       │   ├── onboarding.md         # the URL-to-tokens flow
 │       │   ├── profiles.md           # named client profiles + project markers
+│       │   ├── wizard.md             # guided type, look, and size questions
 │       │   ├── doctor.md             # environment diagnostics
 │       │   ├── import-drawio.md      # draw.io redraw procedure
 │       │   ├── import-mermaid.md     # Mermaid redraw procedure

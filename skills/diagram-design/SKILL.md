@@ -14,6 +14,12 @@ Fifty-four visual types. Semantic patterns describe behavior; type references de
 
 ---
 
+## Wizard (no request given)
+
+If the skill is invoked with no request (such as `/diagram-design` alone), or the user asks for a wizard or help choosing a type, follow [`references/wizard.md`](references/wizard.md): it asks for the family, the type, the look, the size, and the content, then returns here.
+
+---
+
 ## 0. First-time setup — style guide gate
 
 **Before generating your first diagram in a new project, verify the style guide has been customized.**
