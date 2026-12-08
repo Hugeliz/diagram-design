@@ -6,6 +6,10 @@ Versioning note: pull requests do not edit the plugin version. After each merge 
 
 ## [Unreleased]
 
+### Removed
+
+- `report_issue.py` and the skill's instructions to file GitHub issues. The skill no longer contacts GitHub; when it fails it reports the error in the agent's reply.
+
 ### Added
 
 - A wizard (`references/wizard.md`): invoking the skill with no request, such as `/diagram-design` alone, asks for the diagram family, the type, the look (standard, dark, white background, or black-and-white print), the size and the content, using the host's multiple-choice tool where there is one.
