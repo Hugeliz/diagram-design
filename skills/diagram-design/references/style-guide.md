@@ -82,6 +82,49 @@ A self-contained palette for the terminal-window primitive (see [primitive-termi
 
 **1-accent rule still holds.** Everything that isn't `terminal-ink` or `terminal-muted`/`terminal-soft` should be `terminal-accent` — never introduce a second hue.
 
+### White background (opt-in)
+
+Use when the user asks for a white background, pure white, "no grey paper", or a diagram that has to sit on a white page, document, or slide. Start from `assets/template-white.html`.
+
+It changes two roles and keeps everything else, including an onboarded or profile skin's `ink`, `accent`, fonts, and series palette:
+
+| Role | Value |
+|---|---|
+| `paper` | `#ffffff` |
+| `paper-2` | `#f5f5f5` |
+
+Resolve every `{paper}` placeholder (page background, background rect, node masks, arrow-label masks) to `#ffffff`. A `backend` node, whose fill is already white, keeps its `ink` stroke so it still reads as a box. The light-skin contrast figures above hold or improve on white. This is the one sanctioned exception to "paper is warm-neutral" below.
+
+### Print skin (opt-in, black and white)
+
+Use when the user asks for a print-friendly, printable, black-and-white, B/W, grayscale, monochrome, or laser-printer diagram. Start from `assets/template-print.html`. It replaces every color role, the default skin's and any brand's, with grays that a monochrome laser printer reproduces without dithering into mush; brand fonts still apply.
+
+| Role | Print value | Notes |
+|---|---|---|
+| `paper` | `#ffffff` | No toner on the background |
+| `paper-2` | `#f2f2f2` | Container fill, used sparingly |
+| `ink` | `#111111` | Text and primary strokes |
+| `ink-strong` | `#111111` | |
+| `muted` | `#333333` | Secondary text, default arrows |
+| `soft` | `#555555` | Sublabels, boundary labels (7.5:1 on white) |
+| `rule` | `rgba(17,17,17,0.25)` | Hairlines |
+| `rule-solid` | `#999999` | Baselines, stronger borders |
+| `accent` | `#111111` | Focal marks: carried by weight and fill, not hue |
+| `accent-tint` | `#e6e6e6` | Solid focal fill |
+| `link` | `#333333` | Carried by the dotted dash below, not hue |
+| `series-1` … `series-5` | `#111111` · `#555555` · `#858585` · `#333333` · `#777777` | Paired with the dash or hatch in the rules below; each clears 3:1 on white |
+
+Color can't carry meaning on paper, so every distinction the default skin makes with hue moves to stroke weight, dash, or fill:
+
+- **Focal (`accent`):** stroke `2`, fill `accent-tint`, name at weight 600. Accent arrows are a solid `2` stroke with the filled `arrow-accent` marker. Still 1–2 focal elements.
+- **Link / HTTP / external arrows:** dotted `2,3` in `link`. Optional, async, and return arrows keep their dashed `5,4`, so the two never look alike. Name both dashes in the legend.
+- **Translucent fills:** a fill under 0.08 opacity disappears on a laser print. Use `paper-2` or `accent-tint` solid, or leave the node white with its stroke. `rule` is the only translucent token.
+- **Charts and multi-series types:** each series gets a gray from the table above plus its own dash (`none`, `6,3`, `2,3`, `8,3,2,3`) for lines, or the `hatch` / `hatch-cross` patterns in the template for areas and bars. Direct-label series where the type allows it; a legend swatch must show the dash or hatch, not only the gray.
+- **Heatmaps and other fill-encoded values:** no more than five gray steps between `#f2f2f2` and `#333333`, with the value printed in each cell when it fits.
+- **No extras:** no dark variant, no dot pattern, no motion, no terminal chrome. Strokes stay at `0.8` or heavier, and text at the size preset's type ramp; pick a `print-*` size preset when the user names a paper size.
+
+Check before delivering: render the preview PNG, convert it to grayscale, and confirm every distinction in the legend is still visible. For a file to print, offer `/export-diagram <file> --pdf-only --page-size=a4` (or `letter`).
+
 ---
 
 ## Typography
@@ -227,6 +270,6 @@ Four options:
 - **One accent**: pick one color for `accent`. Two accents erases the focal signal.
 - **No rainbow palette**: if your brand ships 8 colors, pick 3 (paper, ink, accent). The rest become `muted` variants.
 - **Serif + sans + mono**: three families, not more. If brand typography is all sans, keep Instrument Serif for `title` and `callout` anyway — the contrast is load-bearing.
-- **Paper is warm-neutral, not pure white**: pure white turns the design sterile. Pick a cream, bone, or light grey with a hint of warmth.
+- **Paper is warm-neutral, not pure white**: pure white turns the design sterile. Pick a cream, bone, or light grey with a hint of warmth. The opt-in [white background](#white-background-opt-in) and [print skin](#print-skin-opt-in-black-and-white) are the exceptions, used only when the user asks for them.
 - **Dot pattern is optional, not default**: the 22×22 dot pattern is an opt-in "dotted paper" variant (good for long-form editorial hero diagrams). The default background is a clean `paper` fill, no pattern. When the pattern is enabled, it should sit at ~10% opacity of `ink` on `paper` — visible but quiet.
 - **Container is clean by default**: the diagram sits directly on the page paper, no secondary container background or border. A framed variant (`paper-2` bg + `rule` border + 8px radius + padding) is available as an opt-in for card-heavy layouts, but don't reach for it by default — the extra chrome fights the figure.

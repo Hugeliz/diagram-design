@@ -517,6 +517,7 @@ def allowed_colors():
     colors = table_hexes(markdown, "### Semantic roles")
     colors.update(table_hexes(markdown, "### Series palette"))
     colors.update(table_hexes(markdown, "### Terminal skin"))
+    colors.update(table_hexes(markdown, "### Print skin"))
     colors.update({"#fff", "#ffffff"})
 
     rgb_triplets = set()

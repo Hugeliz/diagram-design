@@ -115,6 +115,8 @@ FONT_SURFACES = (
     "assets/template-dark.html",
     "assets/template-full.html",
     "assets/template-motion.html",
+    "assets/template-white.html",
+    "assets/template-print.html",
     "references/style-guide.md",
     "references/export.md",
 )
@@ -124,6 +126,8 @@ LINK_SURFACES = (
     "assets/template-dark.html",
     "assets/template-full.html",
     "assets/template-motion.html",
+    "assets/template-white.html",
+    "assets/template-print.html",
     "references/style-guide.md",
 )
 # Files the ADR 0004 split made carriers of the type-ramp contract: the grid
@@ -139,6 +143,8 @@ TEMPLATES = (
     "assets/template-dark.html",
     "assets/template-full.html",
     "assets/template-motion.html",
+    "assets/template-white.html",
+    "assets/template-print.html",
 )
 NOTO_SERIF_FAMILY = "&family=Noto+Serif:ital@0;1"
 TITLE_ORDER = "'Instrument Serif', 'Noto Serif', 'Noto Serif KR'"

@@ -40,6 +40,7 @@ Ask your agent in plain words:
 - *"Make me an architecture diagram of my app: frontend, backend, database, Redis cache."*
 - *"I need a quadrant showing Q2 projects by impact vs effort."*
 - *"Give me a sequence of a bearer call with token refresh on 401."*
+- Or type `/diagram-design` on its own and a short wizard walks you through the type, the colors and the size.
 - *"Onboard diagram-design to https://yoursite.com"* (pulls your palette and fonts so every diagram after this one matches your site)
 
 The agent picks the type, states its plan, and writes one `.html` file you can open by double-clicking.
@@ -371,6 +372,17 @@ SBGN draws a biological process as a bipartite species/process map: macromolecul
 
 ---
 
+## White background and black-and-white print
+
+Two looks you ask for in plain words, with any diagram type:
+
+- *"…on a white background"* keeps your skin and makes the paper pure white (`#ffffff`), for white pages, documents and slides.
+- *"…print-friendly, black and white"* (or "grayscale", "for a laser printer") swaps every color for grays and tells focal nodes, link arrows and chart series apart by stroke weight, dash and hatch, so nothing is lost on a monochrome printer. Pair it with `/export-diagram <file> --pdf-only --page-size=a4` for a file to print.
+
+The rules live in [style-guide.md](skills/diagram-design/references/style-guide.md#white-background-opt-in).
+
+---
+
 ## Onboarding: make it look like *your* brand
 
 The whole point is editorial diagrams in **your** colors and typography, not a generic template.
@@ -675,6 +687,7 @@ diagram-design/
 │       │   ├── animation.md          # optional motion + accessibility contract
 │       │   ├── onboarding.md         # the URL-to-tokens flow
 │       │   ├── profiles.md           # named client profiles + project markers
+│       │   ├── wizard.md             # guided type, look, and size questions
 │       │   ├── doctor.md             # environment diagnostics
 │       │   ├── import-drawio.md      # draw.io redraw procedure
 │       │   ├── import-mermaid.md     # Mermaid redraw procedure
