@@ -144,6 +144,8 @@ REQUIRED_PACKAGED_RUNTIME_FILES = frozenset(
         "assets/template-full.html",
         "assets/template-motion.html",
         "assets/template-terminal.html",
+        "assets/template-white.html",
+        "assets/template-print.html",
     }
 )
 
@@ -1590,6 +1592,8 @@ FONT_LINK_SURFACES = (
     Path("assets/template-dark.html"),
     Path("assets/template-full.html"),
     Path("assets/template-motion.html"),
+    Path("assets/template-white.html"),
+    Path("assets/template-print.html"),
     Path("references/style-guide.md"),
 )
 # A real css2 copy, as opposed to prose such as `<link href="...fonts.googleapis.com...">`.
@@ -1609,6 +1613,8 @@ TITLE_STACK_TEMPLATES = (
     Path("assets/template-dark.html"),
     Path("assets/template-full.html"),
     Path("assets/template-motion.html"),
+    Path("assets/template-white.html"),
+    Path("assets/template-print.html"),
 )
 # Every Noto Serif CJK face Google Fonts serves also carries a cyrillic slice.
 CJK_SERIF_FACES = (

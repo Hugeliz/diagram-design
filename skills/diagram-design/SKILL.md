@@ -320,11 +320,15 @@ Every diagram ships in three variants (see `assets/`):
 
 **Terminal variant** (optional, replaces any of the above): CLI-window chrome for dev-tool posts. Start from `assets/template-terminal.html` and follow [primitive-terminal.md](references/primitive-terminal.md); examples are named `example-<type>-terminal.html`. Not brand-tokenized, so skip it for onboarded output.
 
+**White background** (optional, any skin): when the user asks for a white or pure-white background, start from `assets/template-white.html`; `paper` becomes `#ffffff`, all else follows the active skin. See [style-guide.md § White background](references/style-guide.md#white-background-opt-in).
+
+**Print, black and white** (optional, replaces colors): for "print-friendly", "black and white", "grayscale", or "laser printer", start from `assets/template-print.html` and follow [style-guide.md § Print skin](references/style-guide.md#print-skin-opt-in-black-and-white). Distinctions move from hue to weight, dash, and hatch; brand fonts stay; no dark, dots, or motion. Skip the §0 color question; it doesn't apply.
+
 **Animation** (optional presentation layer) — see [animation.md](references/animation.md). Modes are `none` (default), `reveal`, `step`, and `loop`; motion never changes the static meaning or raises the complexity budget.
 
 ### To create a new diagram
 
-1. Copy the variant closest to what you want (`assets/template.html` for minimal, `assets/template-full.html` for cards, `assets/template-motion.html` only when motion is requested).
+1. Copy the variant closest to what you want (`assets/template.html` for minimal, `assets/template-full.html` for cards, `assets/template-white.html` or `assets/template-print.html` when asked, `assets/template-motion.html` only when motion is requested).
 2. If behavior is load-bearing, choose a semantic pattern; then load the matching type reference linked in the visual-type guide.
 3. Replace the eyebrow, h1, and SVG body. Replace `[diagram-slug]` with the file slug and fill `<title>` / `<desc>`.
 4. If motion is requested, load `animation.md`; otherwise keep mode `none` and no script.

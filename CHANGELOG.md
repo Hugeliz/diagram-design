@@ -8,6 +8,7 @@ Versioning note: pull requests do not edit the plugin version. After each merge 
 
 ### Added
 
+- Two opt-in output looks: a white background (`assets/template-white.html`, paper becomes `#ffffff` and the active skin stays) and a black-and-white print skin (`assets/template-print.html`) for monochrome laser printers, where focal marks, links and chart series are told apart by stroke weight, dash and hatch instead of color. Ask for "a white background" or "print-friendly, black and white".
 - The geometry check reports two more layout defects: boxes that partly overlap (including a box that sticks out of its zone), and an arrow that runs through a box it does not attach to.
 - A builder that packages a Claude Desktop skill ZIP under the upload file limit (#525).
 - `report_issue.py`, a packaged script that drafts a bug report or feature request about the skill with private details scrubbed, and files it with `gh` after the user agrees.
