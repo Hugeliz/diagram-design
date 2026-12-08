@@ -49,6 +49,8 @@ The agent picks the type, states its plan, and writes one `.html` file you can o
 
 ## Install
 
+> **New here? Start with [Getting started](docs/getting-started.md)**: a step-by-step guide to installing the fonts and the skill, making your first diagram with the `/diagram-design` wizard, and exporting it.
+
 Works with any host that reads Agent Skills, including Cursor, Claude Code, Codex, Qoder, GitHub Copilot, Gemini CLI, Cline, Windsurf and Amp:
 
 ```bash
@@ -590,7 +592,7 @@ Or just ask in natural language:
 "Save my-diagram.html as PNG."
 ```
 
-- **SVG** extracts the `<svg>` node and injects Google Fonts so it renders standalone in browsers, Figma, and Illustrator. Animation bindings follow namespaced keyframes even when property names use CSS escapes. Pass `--system-fonts` to skip the font import for offline use.
+- **SVG** extracts the `<svg>` node so it renders standalone in browsers, Figma, and Illustrator. It adds a Google Fonts import only when the diagram itself loads Google Fonts; with the default system fonts it makes no network request. Animation bindings follow namespaced keyframes even when property names use CSS escapes. Pass `--system-fonts` to force that.
 - **PNG** rasterizes the diagram via Playwright at 2× by default. One-time setup: `pip install playwright && playwright install chromium`.
 
 Both formats are diagram-only: editorial cards and headers from `-full` variants aren't included. For a screenshot of the full editorial layout, use your browser's print-to-PDF or full-page screenshot. See [`skills/diagram-design/references/export.md`](skills/diagram-design/references/export.md) for the full procedure.
@@ -789,6 +791,7 @@ diagram-design/
 │   ├── build-readme-thumbs.py        # regenerates docs/screenshots/thumbs/
 │   ├── verify-sbgn.py                # SBGN bipartite process + compartment gate
 │   └── fixtures/                     # draw.io, Mermaid, Excalidraw and PlantUML test inputs
+├── docs/getting-started.md           # step-by-step install, fonts, wizard, export
 ├── docs/cookbook.md                  # operator recipes for editable installs and common tasks
 ├── docs/adr/                         # short records of settled design decisions
 ├── docs/superpowers/                 # design specs and implementation plans (plans/, specs/)

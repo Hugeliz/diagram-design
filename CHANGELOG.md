@@ -16,6 +16,7 @@ Versioning note: pull requests do not edit the plugin version. After each merge 
 
 ### Added
 
+- `docs/getting-started.md`, a step-by-step guide to installing the fonts and the skill, using the wizard, and exporting.
 - A wizard (`references/wizard.md`): invoking the skill with no request, such as `/diagram-design` alone, asks for the diagram family, the type, the look (standard, dark, white background, or black-and-white print), the size and the content, using the host's multiple-choice tool where there is one.
 - Two opt-in output looks: a white background (`assets/template-white.html`, paper becomes `#ffffff` and the active skin stays) and a black-and-white print skin (`assets/template-print.html`) for monochrome laser printers, where focal marks, links and chart series are told apart by stroke weight, dash and hatch instead of color. Ask for "a white background" or "print-friendly, black and white".
 - The geometry check reports two more layout defects: boxes that partly overlap (including a box that sticks out of its zone), and an arrow that runs through a box it does not attach to.
