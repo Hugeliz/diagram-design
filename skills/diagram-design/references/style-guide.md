@@ -112,7 +112,7 @@ Use when the user asks for a print-friendly, printable, black-and-white, B/W, gr
 | `accent` | `#111111` | Focal marks: carried by weight and fill, not hue |
 | `accent-tint` | `#e6e6e6` | Solid focal fill |
 | `link` | `#333333` | Carried by the dotted dash below, not hue |
-| `series-1` … `series-5` | `#111111` · `#555555` · `#999999` · `#333333` · `#777777` | Paired with the dash or hatch in the rules below |
+| `series-1` … `series-5` | `#111111` · `#555555` · `#858585` · `#333333` · `#777777` | Paired with the dash or hatch in the rules below; each clears 3:1 on white |
 
 Color can't carry meaning on paper, so every distinction the default skin makes with hue moves to stroke weight, dash, or fill:
 
