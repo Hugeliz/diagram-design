@@ -19,7 +19,7 @@ The content you provide is used only to produce the diagram you asked for: to ch
 ## Who receives data
 
 - **Your AI agent's provider.** Your prompts and files are processed by the agent you use (for example OpenAI for ChatGPT and Codex) under that provider's own privacy policy. Diagram Design does not change how your agent handles data.
-- **Google Fonts.** Generated diagrams and the templates load their fonts from Google Fonts (`fonts.googleapis.com` and `fonts.gstatic.com`) when a browser opens them. PNG export renders the diagram in a headless browser wherever your agent runs, which makes the same request, and standalone SVG export keeps the same font import. Google receives the viewer's IP address and browser details, and may receive the address of the page that loads the fonts, under [Google's privacy policy](https://policies.google.com/privacy). The request names the fonts; it does not contain your diagram's content.
+- **Google Fonts, only if you ask for them.** This build uses system fonts by default, so generated diagrams and their PNG, PDF and SVG exports make no network requests. If you ask for the Google Fonts faces, opening or exporting the diagram loads them from `fonts.googleapis.com` and `fonts.gstatic.com`; Google then receives the viewer's IP address and browser details under [Google's privacy policy](https://policies.google.com/privacy). The request names the fonts; it does not contain your diagram's content.
 - **Websites you choose for onboarding.** If you ask the plugin to take a brand from a website, your agent fetches a few pages from that site with its own browsing tools. That site sees the request as it would any visit. Nothing is fetched unless you ask.
 - **LittleMight.** Nothing. There is no server to send data to.
 
